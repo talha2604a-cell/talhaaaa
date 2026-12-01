@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h2 {
+            font-size: 25px;
+            color: #202938;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #737b89;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        textarea {
+            width: 100%;
+            height: 140px;
+            padding: 15px;
+            border: 1px solid #d9dee7;
+            border-radius: 8px;
+            outline: none;
+            resize: vertical;
+            font-size: 15px;
+            color: #333;
+            background: #fff;
+        }
+
+        textarea:focus {
+            border-color: #536dfe;
+        }
+
+        textarea::placeholder {
+            color: #9ca3af;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            background: #3448c5;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #2639a9;
+        }
+
+        .answer-box {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid #edf0f4;
+        }
+
+        .answer-box h3 {
+            font-size: 17px;
+            color: #202938;
+            margin-bottom: 12px;
+        }
+
+        #result {
+            color: #4b5563;
+            font-size: 15px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 22px;
+            }
+
+            .heading h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heading">
+            <h2>AI Assistant</h2>
+            <p>Ask anything and get intelligent answers instantly.</p>
+        </div>
+
+        <textarea id="message" placeholder="Enter your question here..."></textarea>
+
+        <button onclick="res()">Submit</button>
+
+        <div class="answer-box">
+            <h3>Answer</h3>
+            <p id="result">Your answer will appear here...</p>
+        </div>
+
+    </div>
+
+    <script>
+
+        async function res() {
+
+            var question = document.getElementById("message").value;
+
+            document.getElementById("result").innerText = "Loading...";
+
+            var response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+
+                method: 'POST',
+
+                headers: {
+                    "Authorization": "Bearer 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",
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    "model": "openai/gpt-oss-120b",
+
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": question
+                        }
+                    ]
+
+                })
+
+            });
+
+            var data = await response.json();
+
+            document.getElementById("result").innerText =
+                data.choices[0].message.content;
+
+        }
+
+    </script>
+
+</body>
+</html>
